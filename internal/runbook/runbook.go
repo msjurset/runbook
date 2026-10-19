@@ -61,12 +61,24 @@ func (r *Runbook) NeedsKeychain() bool {
 // Runbook is a named sequence of steps loaded from a YAML definition.
 type Runbook struct {
 	Name        string        `yaml:"name"`
+	Summary     string        `yaml:"summary,omitempty"`
 	Description string        `yaml:"description"`
 	Variables   []VariableDef `yaml:"variables"`
 	Steps       []Step        `yaml:"steps"`
 	Notify      *NotifyConfig `yaml:"notify,omitempty"`
 	Log         *LogConfig    `yaml:"log,omitempty"`
 	FilePath    string        `yaml:"-"` // resolved path on disk
+}
+
+// DisplaySummary returns the concise summary if non-empty, falling back to Description.
+func (r *Runbook) DisplaySummary() string {
+	if r == nil {
+		return ""
+	}
+	if s := strings.TrimSpace(r.Summary); s != "" {
+		return s
+	}
+	return r.Description
 }
 
 // LogConfig controls automatic run output logging.

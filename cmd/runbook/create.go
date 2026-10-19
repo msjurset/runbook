@@ -64,6 +64,7 @@ func runCreate(cmd *cobra.Command, args []string) error {
 		content = replaceName(string(data), name)
 	} else {
 		content = fmt.Sprintf(`name: %s
+summary: ""
 description: ""
 steps:
   - name: step-1

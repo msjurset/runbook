@@ -64,7 +64,7 @@ func runList(cmd *cobra.Command, args []string) error {
 	w := tabwriter.NewWriter(os.Stdout, 0, 4, 2, ' ', 0)
 	fmt.Fprintln(w, "NAME\tSTEPS\tDESCRIPTION\tPATH")
 	for _, b := range books {
-		fmt.Fprintf(w, "%s\t%d\t%s\t%s\n", b.Name, len(b.Steps), b.Description, b.FilePath)
+		fmt.Fprintf(w, "%s\t%d\t%s\t%s\n", b.Name, len(b.Steps), b.DisplaySummary(), b.FilePath)
 	}
 	return w.Flush()
 }

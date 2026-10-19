@@ -27,6 +27,9 @@ func runShow(cmd *cobra.Command, args []string) error {
 	}
 
 	fmt.Printf("Name:        %s\n", book.Name)
+	if book.Summary != "" {
+		fmt.Printf("Summary:     %s\n", book.Summary)
+	}
 	if book.Description != "" {
 		fmt.Printf("Description: %s\n", book.Description)
 	}

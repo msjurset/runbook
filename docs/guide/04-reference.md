@@ -67,7 +67,10 @@ Every field is optional unless marked `REQUIRED`.
 # REQUIRED — the canonical name. This is what `runbook run X` matches against.
 name: deploy
 
-# Free text shown in `runbook show`, `runbook list`, the TUI, and notifications.
+# Optional concise 1-2 line summary shown in list views and quick jump.
+summary: Deploy the application to production
+
+# Free text shown in `runbook show`, detail view, the TUI, and notifications.
 description: Deploy the application
 
 # Variables the runbook accepts. See "Variable definitions" below.

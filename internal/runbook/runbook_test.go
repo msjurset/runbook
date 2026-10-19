@@ -245,3 +245,45 @@ func TestNeedsKeychain(t *testing.T) {
 	}
 }
 
+func TestSummaryAndDisplaySummary(t *testing.T) {
+	tests := []struct {
+		name        string
+		book        Runbook
+		wantSummary string
+	}{
+		{
+			name:        "with summary and description",
+			book:        Runbook{Summary: "Short summary", Description: "Long details"},
+			wantSummary: "Short summary",
+		},
+		{
+			name:        "with summary whitespace padded",
+			book:        Runbook{Summary: "  Padded summary  ", Description: "Long details"},
+			wantSummary: "Padded summary",
+		},
+		{
+			name:        "empty summary falls back to description",
+			book:        Runbook{Summary: "", Description: "Long details"},
+			wantSummary: "Long details",
+		},
+		{
+			name:        "whitespace summary falls back to description",
+			book:        Runbook{Summary: "   ", Description: "Long details"},
+			wantSummary: "Long details",
+		},
+		{
+			name:        "both empty",
+			book:        Runbook{Summary: "", Description: ""},
+			wantSummary: "",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.book.DisplaySummary(); got != tt.wantSummary {
+				t.Errorf("DisplaySummary() = %q, want %q", got, tt.wantSummary)
+			}
+		})
+	}
+}
+

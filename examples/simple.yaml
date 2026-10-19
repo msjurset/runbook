@@ -1,4 +1,5 @@
 name: simple-test
+summary: A simple test runbook executing basic local shell commands.
 description: A simple test runbook with shell commands
 
 variables:

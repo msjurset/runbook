@@ -1,4 +1,5 @@
 name: deploy-web-app
+summary: Full deployment workflow with pre-checks, artifact build, SSH rollout, and verification.
 description: Deploy the web application to production
 
 variables:
