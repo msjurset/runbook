@@ -1,5 +1,6 @@
 VERSION ?= dev
 LDFLAGS := -ldflags "-X main.version=$(VERSION)"
+SIGN_IDENTITY ?= Developer ID Application: Mark Sjurseth (RR3C36U9G4)
 
 generate:
 	go generate ./internal/manpage/
@@ -35,6 +36,9 @@ clean:
 
 deploy: build install-man install-completion
 	cp runbook ~/.local/bin/
+	@if security find-identity -v -p codesigning 2>/dev/null | grep -q "$(SIGN_IDENTITY)"; then \
+		codesign --force --sign "$(SIGN_IDENTITY)" --identifier com.msjurset.runbook --options runtime ~/.local/bin/runbook; \
+	fi
 
 install-man:
 	install -d /usr/local/share/man/man1
